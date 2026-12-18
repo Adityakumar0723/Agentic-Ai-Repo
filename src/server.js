@@ -15,7 +15,7 @@ app.use(express.json());
 
 app.get("/", (req, res) => {
   res.json({
-    name: "Agentic AI — Unified Agent Backend",
+    name: "Agentic AI — Unified Agent Backend v2.1",
     status: "running",
     agents: {
       wikipedia: {
