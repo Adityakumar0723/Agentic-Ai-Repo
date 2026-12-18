@@ -89,5 +89,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Agentic AI Backend running on http://localhost:${PORT}`);
+  console.log(`Agentic AI Backend v2.1.0 running on http://localhost:${PORT}`);
 });
