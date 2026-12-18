@@ -175,6 +175,7 @@ paths:
         - name: id
           in: path
           required: true
+          description: The unique report ID returned by the /run endpoint (e.g. tp_1234567890_1)
           schema:
             type: string
       responses:
@@ -194,6 +195,7 @@ paths:
         - name: id
           in: path
           required: true
+          description: The unique report ID returned by the /run endpoint (e.g. tp_1234567890_1)
           schema:
             type: string
       responses:
@@ -213,6 +215,7 @@ paths:
         - name: id
           in: path
           required: true
+          description: The unique report ID returned by the /run endpoint (e.g. tp_1234567890_1)
           schema:
             type: string
       responses:
