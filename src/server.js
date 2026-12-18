@@ -5,6 +5,7 @@ const wikipediaRoutes = require("./routes/wikipedia");
 const newsRoutes = require("./routes/news");
 const searchRoutes = require("./routes/search");
 const wavesearchRoutes = require("./routes/wavesearch");
+const testpilotRoutes = require("./routes/testpilot");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -54,6 +55,16 @@ app.get("/", (req, res) => {
           quota: "/api/wavesearch/quota",
         },
       },
+      testpilot: {
+        description: "Automated website testing agent powered by Playwright — runs 12 test cases (page load, meta tags, links, images, performance, console errors, network errors, mobile responsive, HTTPS, headings, forms), generates HTML preview report + downloadable PDF with screenshots",
+        endpoints: {
+          run: "/api/testpilot/run?url=<website_url>",
+          report: "/api/testpilot/report/:id",
+          pdf: "/api/testpilot/pdf/:id",
+          json: "/api/testpilot/json/:id",
+          list: "/api/testpilot/list",
+        },
+      },
     },
   });
 });
@@ -66,6 +77,7 @@ app.use("/api/wikipedia", wikipediaRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/search", searchRoutes);
 app.use("/api/wavesearch", wavesearchRoutes);
+app.use("/api/testpilot", testpilotRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });

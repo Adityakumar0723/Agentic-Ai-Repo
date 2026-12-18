@@ -1,0 +1,156 @@
+openapi: 3.1.0
+info:
+  title: TestPilot Agent — Automated Website Testing
+  description: >
+    TestPilot is an automated website testing agent powered by Playwright.
+    Give it ANY website URL and it runs 12 comprehensive test cases:
+    page load, title, meta tags, broken links, images & alt text,
+    performance metrics, console errors, network errors, mobile responsive,
+    HTTPS, heading structure, and forms detection.
+
+    It generates a beautiful HTML preview report with score, detailed
+    test results, and a full-page screenshot. PDF download is also available.
+
+    USE THIS AGENT when: the user asks to test a website, check website health,
+    audit a webpage, generate a website report, check if a site is working,
+    test page speed, check mobile responsiveness, or any website QA task.
+
+    ALWAYS call the /run endpoint first with the URL, then use the returned
+    previewUrl and pdfUrl to show the report.
+
+    This agent is 100% free — no API keys required. Uses Playwright browser
+    automation to test websites directly.
+  version: 1.0.0
+
+servers:
+  - url: https://serverless.on-demand.io/apps/agentic-ai
+
+paths:
+  /api/testpilot/run:
+    get:
+      operationId: runTest
+      summary: Run all 12 test cases on a website URL
+      description: >
+        Provide a website URL and TestPilot runs page load, title check,
+        meta tags, links, images, performance, console errors, network errors,
+        mobile responsive, HTTPS, heading structure, and forms tests.
+        Returns test results with preview URL and PDF download URL.
+      parameters:
+        - name: url
+          in: query
+          required: true
+          description: The full website URL to test (must start with http:// or https://)
+          schema:
+            type: string
+            example: "https://example.com"
+      responses:
+        "200":
+          description: Test results with report URLs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                  url:
+                    type: string
+                  summary:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                      passed:
+                        type: integer
+                      failed:
+                        type: integer
+                      warnings:
+                        type: integer
+                      score:
+                        type: integer
+                  previewUrl:
+                    type: string
+                    description: HTML preview report URL
+                  pdfUrl:
+                    type: string
+                    description: PDF download URL
+                  testCases:
+                    type: array
+                    items:
+                      type: object
+
+  /api/testpilot/report/{id}:
+    get:
+      operationId: getHtmlReport
+      summary: Get HTML preview report
+      description: Returns a beautiful HTML report with test results, scores, and screenshot
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: HTML report page
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /api/testpilot/pdf/{id}:
+    get:
+      operationId: getPdfReport
+      summary: Download PDF report
+      description: Generates and returns a PDF version of the test report
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: PDF file download
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /api/testpilot/json/{id}:
+    get:
+      operationId: getJsonReport
+      summary: Get raw JSON report data
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: JSON report data
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /api/testpilot/list:
+    get:
+      operationId: listReports
+      summary: List all test reports
+      responses:
+        "200":
+          description: List of all reports
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    type: integer
+                  reports:
+                    type: array
