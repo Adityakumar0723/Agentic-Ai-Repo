@@ -2,24 +2,105 @@ openapi: 3.1.0
 info:
   title: TestPilot Agent — Automated Website Testing
   description: >
-    TestPilot is an automated website testing agent powered by Playwright.
-    Give it ANY website URL and it runs 12 comprehensive test cases:
-    page load, title, meta tags, broken links, images & alt text,
-    performance metrics, console errors, network errors, mobile responsive,
-    HTTPS, heading structure, and forms detection.
+    TestPilot is your automated website quality inspector and testing agent powered by Playwright.
+    It launches a real headless Chromium browser to deeply analyze any website across 12 critical test dimensions.
 
-    It generates a beautiful HTML preview report with score, detailed
-    test results, and a full-page screenshot. PDF download is also available.
 
-    USE THIS AGENT when: the user asks to test a website, check website health,
-    audit a webpage, generate a website report, check if a site is working,
-    test page speed, check mobile responsiveness, or any website QA task.
+    WHAT IT DOES:
 
-    ALWAYS call the /run endpoint first with the URL, then use the returned
-    previewUrl and pdfUrl to show the report.
+    1. Page Load — Checks HTTP status code (200/404/500 etc) and measures exact load time in milliseconds
 
-    This agent is 100% free — no API keys required. Uses Playwright browser
-    automation to test websites directly.
+    2. Title Check — Verifies the page has a proper title tag and displays what it says
+
+    3. Meta Tags — Scans for essential SEO meta tags (description, viewport, charset) and flags any missing ones
+
+    4. Links Detection — Crawls the entire page and counts every link found on it
+
+    5. Images and Alt Text — Finds all images, checks how many have proper alt text for accessibility, reports percentage
+
+    6. Performance Metrics — Measures real browser metrics: Time to First Byte (TTFB), DOM Ready time, and Full Page Load time in ms
+
+    7. Console Errors — Captures any JavaScript errors the site throws in the browser console
+
+    8. Network Errors — Monitors all network requests during page load and catches any failed API calls or broken resources (404s, timeouts)
+
+    9. Mobile Responsive — Resizes browser to mobile width (375px) and checks for horizontal overflow/scrolling issues
+
+    10. HTTPS Security — Verifies the site uses secure HTTPS connection, flags HTTP-only sites
+
+    11. Heading Structure — Analyzes the H1 through H6 heading hierarchy for proper SEO structure
+
+    12. Forms Detection — Finds all forms on the page and checks if they have proper action attributes
+
+
+    HOW IT WORKS:
+
+    Step 1: User provides a website URL
+
+    Step 2: TestPilot launches a headless Chromium browser via Playwright
+
+    Step 3: Browser navigates to the URL and executes all 12 tests in real-time
+
+    Step 4: Takes a full-page screenshot of the website
+
+    Step 5: Calculates an overall quality score (0 to 100 percent) based on pass/fail/warning results
+
+    Step 6: Generates a beautifully styled HTML report with all results, score breakdown, and screenshot
+
+    Step 7: Returns three output formats - HTML preview URL, downloadable PDF report, and raw JSON data
+
+    Step 8: All reports are stored and can be retrieved anytime by their unique report ID
+
+
+    TRIGGER THIS AGENT WHEN the user asks ANY of these:
+
+    - Test a website or URL (e.g. "test example.com", "check this site")
+
+    - Website health check or audit (e.g. "audit my website", "is my site healthy")
+
+    - SEO analysis (e.g. "check SEO of my site", "are meta tags correct")
+
+    - Performance testing (e.g. "how fast is my site", "check page speed", "measure load time")
+
+    - Mobile responsiveness (e.g. "is my site mobile friendly", "check responsive design")
+
+    - Security check (e.g. "is my site using HTTPS", "security audit")
+
+    - Accessibility check (e.g. "check alt text", "are images accessible")
+
+    - Error detection (e.g. "any console errors", "check for broken links", "find network errors")
+
+    - Generate website report (e.g. "give me a report", "create website document")
+
+    - Website QA or quality check (e.g. "QA this page", "quality check my site")
+
+    - Compare before/after (e.g. "test again after changes")
+
+    - Any query mentioning website + test/check/audit/report/analyze/scan/inspect
+
+
+    EXECUTION INSTRUCTIONS:
+
+    1. ALWAYS call the /run endpoint FIRST with the user's URL
+
+    2. Present results clearly showing: overall score, passed/failed/warning counts
+
+    3. List each of the 12 test results with status and details
+
+    4. Provide the HTML preview link so user can view the full styled report in browser
+
+    5. Provide the PDF download link so user can download the report document
+
+    6. If user asks to see a previous report, use /list to find it and /report or /json to retrieve it
+
+    7. If user asks for the document/PDF specifically, provide the PDF URL directly
+
+    8. If user gives a URL without http/https prefix, prepend https:// automatically
+
+    9. For any follow-up questions about the same site, reference the existing report data
+
+
+    This agent is 100 percent free. No API keys required. Uses Playwright browser automation to test websites directly.
   version: 1.0.0
 
 servers:
@@ -31,10 +112,14 @@ paths:
       operationId: runTest
       summary: Run all 12 test cases on a website URL
       description: >
-        Provide a website URL and TestPilot runs page load, title check,
-        meta tags, links, images, performance, console errors, network errors,
-        mobile responsive, HTTPS, heading structure, and forms tests.
-        Returns test results with preview URL and PDF download URL.
+        Primary endpoint. Provide any website URL and TestPilot launches a real Chromium browser
+        to run all 12 tests: page load, title, meta tags, links, images and alt text, performance
+        metrics (TTFB, DOM ready, full load), console errors, network errors, mobile responsive,
+        HTTPS, heading structure, and forms detection. Returns scored results with HTML preview
+        report URL and downloadable PDF URL. ALWAYS call this endpoint first when user wants to
+        test any website. After getting results, present the score, list all 12 test results with
+        their status (PASS/FAIL/WARN/INFO), and provide both the previewUrl (HTML report) and
+        pdfUrl (downloadable PDF document) to the user.
       parameters:
         - name: url
           in: query
